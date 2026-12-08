@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>2026 主流 AI Coding Plan 性价比与社区口碑对比报告（示例）</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-soft: #f1f5f9;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --border: #e2e8f0;
+    --accent: #2563eb;
+    --accent-soft: #dbeafe;
+    --ok-bg: #dcfce7;
+    --ok-text: #166534;
+    --warn-bg: #fef3c7;
+    --warn-text: #92400e;
+    --bad-bg: #fee2e2;
+    --bad-text: #991b1b;
+    --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+  }
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --surface: #111827;
+    --surface-soft: #1e293b;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border: #1f2937;
+    --accent: #60a5fa;
+    --accent-soft: #1e3a8a;
+    --ok-bg: #064e3b;
+    --ok-text: #6ee7b7;
+    --warn-bg: #78350f;
+    --warn-text: #fde68a;
+    --bad-bg: #7f1d1d;
+    --bad-text: #fca5a5;
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 28px 20px 64px;
+  }
+  header.hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 30px;
+    box-shadow: var(--shadow);
+    margin-bottom: 24px;
+  }
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .hero h1 {
+    margin: 0 0 6px;
+    font-size: 1.75rem;
+    letter-spacing: -0.02em;
+  }
+  .hero-sub {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+  .hero-meta {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .pill {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+  .btn {
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--surface-soft);
+    color: var(--text);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+  .btn:hover { border-color: var(--accent); }
+  .exec-summary {
+    margin: 18px 0 12px;
+    padding: 14px 16px;
+    border-left: 4px solid var(--accent);
+    background: var(--surface-soft);
+    border-radius: 0 10px 10px 0;
+    font-size: 0.96rem;
+  }
+  .method-note {
+    margin: 0;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+  }
+  .section {
+    margin-top: 28px;
+  }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .section-head h2 {
+    margin: 0;
+    font-size: 1.28rem;
+  }
+  .section-sub {
+    color: var(--text-muted);
+    font-size: 0.86rem;
+  }
+  .rec-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .rec-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .rec-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .rec-scenario {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .rec-badge {
+    background: var(--accent-soft);
+    color: var(--accent);
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .rec-plan { margin: 2px 0 0; font-size: 1.1rem; }
+  .rec-reason { margin: 0; font-size: 0.9rem; color: var(--text-muted); flex: 1; }
+  .rec-jump {
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .rec-jump:hover { text-decoration: underline; }
+  .charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 18px;
+  }
+  .chart-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+  }
+  .chart-header h3 { margin: 0 0 2px; font-size: 1.05rem; }
+  .chart-header p { margin: 0 0 12px; font-size: 0.82rem; color: var(--text-muted); }
+  .bar-svg { width: 100%; height: auto; display: block; }
+  .svg-label { fill: var(--text); font-size: 12.5px; font-weight: 500; }
+  .svg-value { fill: var(--text-muted); font-size: 12px; font-weight: 600; }
+  .svg-track { fill: var(--surface-soft); }
+  .controls {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 16px;
+    align-items: center;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  .control-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.86rem;
+  }
+  .control-group input[type="text"],
+  .control-group select {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 0.86rem;
+  }
+  .table-wrap {
+    overflow-x: auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 960px;
+  }
+  th, td {
+    padding: 14px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    font-size: 0.88rem;
+  }
+  th {
+    background: var(--surface-soft);
+    font-weight: 600;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  tr:last-child td { border-bottom: none; }
+  .plan-title { font-size: 0.96rem; margin-bottom: 4px; }
+  .subtext { font-size: 0.78rem; color: var(--text-muted); margin-top: 3px; }
+  .est-note { color: var(--warn-text); }
+  .num-col { white-space: nowrap; }
+  .price-main { font-size: 1.08rem; font-weight: 700; }
+  .price-main span { font-size: 0.78rem; font-weight: 400; color: var(--text-muted); }
+  .price-cny { font-size: 0.82rem; color: var(--text-muted); }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+  .chip {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 500;
+  }
+  .chip-soft {
+    background: var(--surface-soft);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+  }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 600;
+  }
+  .badge-ok { background: var(--ok-bg); color: var(--ok-text); }
+  .badge-warn { background: var(--warn-bg); color: var(--warn-text); }
+  .badge-muted { background: var(--surface-soft); color: var(--text-muted); }
+  .quota-top { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+  .quota-type { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; }
+  .quota-desc { font-weight: 500; }
+  .score-wrap { display: flex; align-items: center; gap: 8px; }
+  .score-num { font-size: 1.05rem; font-weight: 700; min-width: 28px; }
+  .score-bar {
+    flex: 1;
+    min-width: 70px;
+    height: 8px;
+    background: var(--surface-soft);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .score-bar > div { height: 100%; border-radius: 999px; }
+  .sentiment-pill {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 8px;
+    background: var(--surface-soft);
+    font-weight: 700;
+    font-size: 0.88rem;
+  }
+  .cite-link {
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 0.74rem;
+    vertical-align: super;
+    margin-left: 2px;
+  }
+  .cite-link:hover { text-decoration: underline; }
+  .community-list { display: flex; flex-direction: column; gap: 12px; }
+  details.community-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  details.community-card summary {
+    cursor: pointer;
+    padding: 14px 18px;
+    list-style: none;
+    background: var(--surface);
+  }
+  details.community-card summary::-webkit-details-marker { display: none; }
+  .comm-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .comm-title { font-weight: 700; font-size: 0.98rem; }
+  .comm-meta { font-size: 0.84rem; color: var(--text-muted); }
+  .comm-body {
+    padding: 0 18px 18px;
+    border-top: 1px solid var(--border);
+  }
+  .comm-summary { margin: 12px 0; font-size: 0.9rem; }
+  .pros-cons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+  }
+  .pros-box, .cons-box {
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 0.86rem;
+  }
+  .pros-box { background: var(--ok-bg); color: var(--ok-text); }
+  .cons-box { background: var(--bad-bg); color: var(--bad-text); }
+  .pros-box h4, .cons-box h4 { margin: 0 0 6px; font-size: 0.88rem; }
+  .pros-box ul, .cons-box ul { margin: 0; padding-left: 18px; }
+  .sources-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 22px;
+    box-shadow: var(--shadow);
+  }
+  .source-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .source-item { font-size: 0.86rem; word-break: break-all; }
+  .source-id { font-weight: 700; margin-right: 6px; color: var(--accent); }
+  .source-item a { color: var(--text); font-weight: 500; text-decoration: none; }
+  .source-item a:hover { color: var(--accent); text-decoration: underline; }
+  .source-url { display: block; font-size: 0.76rem; color: var(--text-muted); margin-left: 28px; }
+  .muted { color: var(--text-muted); }
+  .empty-state {
+    display: none;
+    text-align: center;
+    padding: 28px;
+    color: var(--text-muted);
+  }
+  footer {
+    margin-top: 32px;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="hero">
+    <div class="hero-top">
+      <div>
+        <h1>2026 主流 AI Coding Plan 性价比与社区口碑对比报告（示例）</h1>
+        <p class="hero-sub">DeepAgents 多 Agent 调研系统预生成示例 · 确定性价格测算 · 交互式对比矩阵</p>
+      </div>
+      <div class="hero-meta">
+        <span class="pill">生成日期：2026-12-08</span>
+        <span class="pill">参考汇率：1 USD = 7.25 CNY</span>
+        <span class="pill">共 6 个方案 · 7 条来源</span>
+        <button class="btn" id="themeToggle" type="button">切换深/浅色</button>
+      </div>
+    </div>
+    <div class="exec-summary">在 2026 年主流 AI Coding Plan 中，GitHub Copilot Pro (/月) 依然是透明配额与跨 IDE 兼容的入门性价比基准；Cursor Pro (/月) 与 Claude Pro (/月) 在复杂多文件 Agent 重构上口碑领先，但前者重度使用易触发超额池，后者采用 5 小时黑盒滚动窗口；对于需要国内直连与人民币支付的开发者，智谱 GLM Coding Plan 与通义灵码提供了极低门槛的本土替代方案。</div>
+    <p class="method-note">数据口径说明：本示例报告用于展示 Finding Agent 确定性计算与 HTML 模板渲染能力；实际最新官方价格与社区原帖请通过 CLI 或 Web UI 触发实时 Tavily 联网调研获取。</p>
+  </header>
+
+  <section class="section"><div class="section-head"><h2>场景化推荐</h2><span class="section-sub">基于官方配额、性价比测算与社区口碑综合给出</span></div><div class="rec-grid"><article class="rec-card" data-plan-id="copilot-pro"><div class="rec-top"><span class="rec-scenario">最佳性价比</span><span class="rec-badge">入门首选</span></div><h3 class="rec-plan">GitHub Copilot Pro (/月)</h3><p class="rec-reason">月费仅 （约 ¥72.5），配额与超额单价（zsh.04/request）完全公开透明，且原生覆盖 VS Code / JetBrains / CLI。</p><a class="rec-jump" href="#plan-copilot-pro">查看详细参数与口碑 →</a></article><article class="rec-card" data-plan-id="claude-pro"><div class="rec-top"><span class="rec-scenario">重度 Agent 开发首选</span><span class="rec-badge">复杂重构</span></div><h3 class="rec-plan">Claude Pro / Claude Code (/月起)</h3><p class="rec-reason">在 Reddit 与 Hacker News 中对多文件架构级推理与终端 Agent 稳定性评价最高；重度用户可按需升级 Max 档位。</p><a class="rec-jump" href="#plan-claude-pro">查看详细参数与口碑 →</a></article><article class="rec-card" data-plan-id="glm-lite"><div class="rec-top"><span class="rec-scenario">国内直连首选</span><span class="rec-badge">本土无痛</span></div><h3 class="rec-plan">智谱 GLM Coding Plan Lite (¥20/月)</h3><p class="rec-reason">支持中国大陆直连与微信/支付宝结算，折合仅 .76/月，在 V2EX / Linux.do 社区口碑突出。</p><a class="rec-jump" href="#plan-glm-lite">查看详细参数与口碑 →</a></article></div></section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>可视化对比</h2>
+      <span class="section-sub">纯 SVG 离线渲染，直观对比月度成本与综合性价比</span>
+    </div>
+    <div class="charts-grid">
+      <div class="chart-card"><div class="chart-header"><h3>月度订阅成本对比 (USD / CNY)</h3><p>按汇率 1 USD = 7.25 CNY 统一折算</p></div><svg viewBox="0 0 631 276" class="bar-svg" role="img" aria-label="月度订阅成本对比 (USD / CNY)"><g transform="translate(0, 12)"><text x="165" y="19.0" text-anchor="end" class="svg-label">智谱 AI GLM Coding Plan…</text><rect x="175" y="2" width="360" height="24" rx="6" class="svg-track"/><rect x="175" y="2" width="45.2" height="24" rx="6" fill="#0ea5e9"/><text x="545" y="19.0" class="svg-value">$3 (¥20)</text></g><g transform="translate(0, 54)"><text x="165" y="19.0" text-anchor="end" class="svg-label">阿里云 通义灵码 专业版</text><rect x="175" y="2" width="360" height="24" rx="6" class="svg-track"/><rect x="175" y="2" width="133.2" height="24" rx="6" fill="#0ea5e9"/><text x="545" y="19.0" class="svg-value">$8 (¥59)</text></g><g transform="translate(0, 96)"><text x="165" y="19.0" text-anchor="end" class="svg-label">GitHub Copilot Pro</text><rect x="175" y="2" width="360" height="24" rx="6" class="svg-track"/><rect x="175" y="2" width="163.6" height="24" rx="6" fill="#3b82f6"/><text x="545" y="19.0" class="svg-value">$10 (¥72)</text></g><g transform="translate(0, 138)"><text x="165" y="19.0" text-anchor="end" class="svg-label">Windsurf Pro</text><rect x="175" y="2" width="360" height="24" rx="6" class="svg-track"/><rect x="175" y="2" width="245.5" height="24" rx="6" fill="#3b82f6"/><text x="545" y="19.0" class="svg-value">$15 (¥109)</text></g><g transform="translate(0, 180)"><text x="165" y="19.0" text-anchor="end" class="svg-label">Cursor Pro</text><rect x="175" y="2" width="360" height="24" rx="6" class="svg-track"/><rect x="175" y="2" width="327.3" height="24" rx="6" fill="#3b82f6"/><text x="545" y="19.0" class="svg-value">$20 (¥145)</text></g><g transform="translate(0, 222)"><text x="165" y="19.0" text-anchor="end" class="svg-label">Anthropic Claude Pro …</text><rect x="175" y="2" width="360" height="24" rx="6" class="svg-track"/><rect x="175" y="2" width="327.3" height="24" rx="6" fill="#3b82f6"/><text x="545" y="19.0" class="svg-value">$20 (¥145)</text></g></svg></div>
+      <div class="chart-card"><div class="chart-header"><h3>综合性价比评分对比 (0–100)</h3><p>由确定性计算工具综合月费、额度透明度、模型权益与社区口碑得出</p></div><svg viewBox="0 0 631 276" class="bar-svg" role="img" aria-label="综合性价比评分对比 (0–100)"><g transform="translate(0, 12)"><text x="165" y="19.0" text-anchor="end" class="svg-label">GitHub Copilot Pro</text><rect x="175" y="2" width="360" height="24" rx="6" class="svg-track"/><rect x="175" y="2" width="325.1" height="24" rx="6" fill="#10b981"/><text x="545" y="19.0" class="svg-value">90 分</text></g><g transform="translate(0, 54)"><text x="165" y="19.0" text-anchor="end" class="svg-label">智谱 AI GLM Coding Plan…</text><rect x="175" y="2" width="360" height="24" rx="6" class="svg-track"/><rect x="175" y="2" width="320.0" height="24" rx="6" fill="#10b981"/><text x="545" y="19.0" class="svg-value">89 分</text></g><g transform="translate(0, 96)"><text x="165" y="19.0" text-anchor="end" class="svg-label">Windsurf Pro</text><rect x="175" y="2" width="360" height="24" rx="6" class="svg-track"/><rect x="175" y="2" width="313.9" height="24" rx="6" fill="#10b981"/><text x="545" y="19.0" class="svg-value">87 分</text></g><g transform="translate(0, 138)"><text x="165" y="19.0" text-anchor="end" class="svg-label">阿里云 通义灵码 专业版</text><rect x="175" y="2" width="360" height="24" rx="6" class="svg-track"/><rect x="175" y="2" width="312.8" height="24" rx="6" fill="#10b981"/><text x="545" y="19.0" class="svg-value">87 分</text></g><g transform="translate(0, 180)"><text x="165" y="19.0" text-anchor="end" class="svg-label">Cursor Pro</text><rect x="175" y="2" width="360" height="24" rx="6" class="svg-track"/><rect x="175" y="2" width="306.7" height="24" rx="6" fill="#10b981"/><text x="545" y="19.0" class="svg-value">85 分</text></g><g transform="translate(0, 222)"><text x="165" y="19.0" text-anchor="end" class="svg-label">Anthropic Claude Pro …</text><rect x="175" y="2" width="360" height="24" rx="6" class="svg-track"/><rect x="175" y="2" width="287.3" height="24" rx="6" fill="#6366f1"/><text x="545" y="19.0" class="svg-value">80 分</text></g></svg></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>全维度对比矩阵</h2>
+      <span class="section-sub" id="visibleCount">当前展示 6 / 6 个方案</span>
+    </div>
+    <div class="controls">
+      <div class="control-group">
+        <label for="searchInput">搜索</label>
+        <input id="searchInput" type="text" placeholder="产品 / 模型 / IDE..." />
+      </div>
+      <div class="control-group">
+        <label for="budgetRange">月预算上限: <strong id="budgetLabel">$50</strong></label>
+        <input id="budgetRange" type="range" min="0" max="50" value="50" step="5" />
+      </div>
+      <div class="control-group">
+        <label><input id="cnOnly" type="checkbox" /> 仅看国内直连</label>
+      </div>
+      <div class="control-group">
+        <label for="quotaFilter">额度口径</label>
+        <select id="quotaFilter">
+          <option value="all">全部</option>
+          <option value="transparent">仅公开明确额度</option>
+          <option value="blackbox">仅黑盒/动态口径</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="sortSelect">排序</label>
+        <select id="sortSelect">
+          <option value="score_desc">性价比评分（高 → 低）</option>
+          <option value="price_asc">月费（低 → 高）</option>
+          <option value="price_desc">月费（高 → 低）</option>
+          <option value="sentiment_desc">社区口碑（高 → 低）</option>
+        </select>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>产品与套餐</th>
+            <th>月费（USD / CNY）</th>
+            <th>支持模型与上下文</th>
+            <th>官方配额与超额规则</th>
+            <th>性价比评分与单位成本</th>
+            <th>国内直连与支付</th>
+            <th>社区口碑与适用人群</th>
+          </tr>
+        </thead>
+        <tbody id="planTableBody">
+          <tr id="plan-copilot-pro" class="plan-row" data-search="github copilot pro 透明配额、跨 ide 生态最稳健的通用助手 claude sonnet gpt-4.1 gemini pro vs code jetbrains neovim github cli 基础补全不限量 + 每月 300 次 premium requests 预算敏感、多 ide 切换的全职开发者" data-usd="10.00" data-score="90.30" data-sentiment="7.90" data-cn="false" data-blackbox="false"><td><div class="plan-title"><strong>GitHub</strong> · Copilot Pro <a class="cite-link" href="#source-1" title="查看来源 [1]">[1]</a></div><div class="subtext">透明配额、跨 IDE 生态最稳健的通用助手</div><div class="chip-row"><span class="chip chip-soft">VS Code</span><span class="chip chip-soft">JetBrains</span><span class="chip chip-soft">Neovim</span><span class="chip chip-soft">GitHub CLI</span></div></td><td class="num-col"><div class="price-main">$10.00<span>/月</span></div><div class="price-cny">≈ ¥72/月</div><div class="subtext">年付折合 $8.33/月</div><div class="subtext">重度预估 ~$16.0/月</div></td><td><div class="chip-row"><span class="chip">Claude Sonnet</span><span class="chip">GPT-4.1</span><span class="chip">Gemini Pro</span></div><div class="subtext">上下文：128K</div></td><td><div class="quota-top"><span class="badge badge-ok">公开明确额度</span> <span class="quota-type">request</span></div><div class="quota-desc">基础补全不限量 + 每月 300 次 Premium Requests</div><div class="subtext">超额规则：超额按 zsh.04 / Premium Request 按量付费</div></td><td><div class="score-wrap"><span class="score-num" style="color:#10b981">90</span><div class="score-bar"><div style="width:90.3%;background:#10b981"></div></div></div><div class="subtext">$3.33 / 100 requests（含 300 次）</div></td><td><span class="badge badge-muted">需国际网络/支付</span><div class="subtext">需 GitHub 账号与国际支付方式</div></td><td class="num-col"><div class="sentiment-pill">7.9 / 10</div><div class="subtext">预算敏感、多 IDE 切换的全职开发者</div></td></tr><tr id="plan-cursor-pro" class="plan-row" data-search="cursor pro ai 原生 ide 与 tab 预测补全标杆 claude sonnet gpt-4.1 gemini pro auto cursor ide 包含 /月 api 等值使用额度池 + tab 补全 愿意迁移到独立 ide、追求极致编码流畅度的开发者" data-usd="20.00" data-score="85.20" data-sentiment="8.10" data-cn="false" data-blackbox="false"><td><div class="plan-title"><strong>Cursor</strong> · Pro <a class="cite-link" href="#source-2" title="查看来源 [2]">[2]</a></div><div class="subtext">AI 原生 IDE 与 Tab 预测补全标杆</div><div class="chip-row"><span class="chip chip-soft">Cursor IDE</span></div></td><td class="num-col"><div class="price-main">$20.00<span>/月</span></div><div class="price-cny">≈ ¥145/月</div><div class="subtext">年付折合 $16.00/月</div><div class="subtext">重度预估 ~$35.0/月</div></td><td><div class="chip-row"><span class="chip">Claude Sonnet</span><span class="chip">GPT-4.1</span><span class="chip">Gemini Pro</span><span class="chip">Auto</span></div><div class="subtext">上下文：200K</div></td><td><div class="quota-top"><span class="badge badge-ok">公开明确额度</span> <span class="quota-type">credit</span></div><div class="quota-desc">包含 /月 API 等值使用额度池 + Tab 补全</div><div class="subtext">超额规则：开启 Usage-based pricing 按量计费，或切换 Auto 模式</div><div class="subtext est-note">估算说明：高阶思考模型（Max Mode）消耗额度较快</div></td><td><div class="score-wrap"><span class="score-num" style="color:#10b981">85</span><div class="score-bar"><div style="width:85.2%;background:#10b981"></div></div></div><div class="subtext">含 20 USD credits（1.00x 账面额度）</div></td><td><span class="badge badge-muted">需国际网络/支付</span><div class="subtext">需海外网络与国际信用卡</div></td><td class="num-col"><div class="sentiment-pill">8.1 / 10</div><div class="subtext">愿意迁移到独立 IDE、追求极致编码流畅度的开发者</div></td></tr><tr id="plan-claude-pro" class="plan-row" data-search="anthropic claude pro (含 claude code) 终端 agentic coding 与复杂重构口碑之王 claude sonnet claude opus (限额) claude code cli vs code 插件 jetbrains 插件 按每 5 小时滚动时间窗口动态分配额度，官方未公布精确 token 上限 重度终端/cli 开发者与大型项目重构场景" data-usd="20.00" data-score="79.80" data-sentiment="8.50" data-cn="false" data-blackbox="true"><td><div class="plan-title"><strong>Anthropic</strong> · Claude Pro (含 Claude Code) <a class="cite-link" href="#source-3" title="查看来源 [3]">[3]</a></div><div class="subtext">终端 Agentic Coding 与复杂重构口碑之王</div><div class="chip-row"><span class="chip chip-soft">Claude Code CLI</span><span class="chip chip-soft">VS Code 插件</span><span class="chip chip-soft">JetBrains 插件</span></div></td><td class="num-col"><div class="price-main">$20.00<span>/月</span></div><div class="price-cny">≈ ¥145/月</div><div class="subtext">年付折合 $17.00/月</div><div class="subtext">重度预估 ~$20.0/月</div></td><td><div class="chip-row"><span class="chip">Claude Sonnet</span><span class="chip">Claude Opus (限额)</span></div><div class="subtext">上下文：200K</div></td><td><div class="quota-top"><span class="badge badge-warn">黑盒/动态口径</span> <span class="quota-type">window</span></div><div class="quota-desc">按每 5 小时滚动时间窗口动态分配额度，官方未公布精确 Token 上限</div><div class="subtext">超额规则：触发窗口上限后需等待重置，或升级 Max 5x/20x</div><div class="subtext est-note">估算说明：黑盒时间窗口制：受上下文长度与高峰负载影响，严禁折算虚假 Token 单价</div></td><td><div class="score-wrap"><span class="score-num" style="color:#3b82f6">80</span><div class="score-bar"><div style="width:79.8%;background:#3b82f6"></div></div></div><div class="subtext">N/A（黑盒时间窗口制，未公开精确 Token 上限）</div></td><td><span class="badge badge-muted">需国际网络/支付</span><div class="subtext">对网络风控较严，需合规海外网络与支付</div></td><td class="num-col"><div class="sentiment-pill">8.5 / 10</div><div class="subtext">重度终端/CLI 开发者与大型项目重构场景</div></td></tr><tr id="plan-windsurf-pro" class="plan-row" data-search="windsurf pro /月高性价比 ai 原生 ide claude sonnet gpt-4.1 swe-1 windsurf ide jetbrains 插件 每月 500 prompt credits 想体验 ai 原生 ide 但预算控制在  以内的开发者" data-usd="15.00" data-score="87.20" data-sentiment="7.60" data-cn="false" data-blackbox="false"><td><div class="plan-title"><strong>Windsurf</strong> · Pro <a class="cite-link" href="#source-4" title="查看来源 [4]">[4]</a></div><div class="subtext">/月高性价比 AI 原生 IDE</div><div class="chip-row"><span class="chip chip-soft">Windsurf IDE</span><span class="chip chip-soft">JetBrains 插件</span></div></td><td class="num-col"><div class="price-main">$15.00<span>/月</span></div><div class="price-cny">≈ ¥109/月</div><div class="subtext">重度预估 ~$25.0/月</div></td><td><div class="chip-row"><span class="chip">Claude Sonnet</span><span class="chip">GPT-4.1</span><span class="chip">SWE-1</span></div><div class="subtext">上下文：200K</div></td><td><div class="quota-top"><span class="badge badge-ok">公开明确额度</span> <span class="quota-type">credit</span></div><div class="quota-desc">每月 500 Prompt Credits</div><div class="subtext">超额规则：可额外购买  / 250 Credits 流量包</div></td><td><div class="score-wrap"><span class="score-num" style="color:#10b981">87</span><div class="score-bar"><div style="width:87.2%;background:#10b981"></div></div></div><div class="subtext">含 500 prompt credits/month（33.33x 账面额度）</div></td><td><span class="badge badge-muted">需国际网络/支付</span><div class="subtext">需海外网络与国际卡</div></td><td class="num-col"><div class="sentiment-pill">7.6 / 10</div><div class="subtext">想体验 AI 原生 IDE 但预算控制在  以内的开发者</div></td></tr><tr id="plan-glm-lite" class="plan-row" data-search="智谱 ai glm coding plan lite 面向国内开发者的极致性价比直连编码套餐 glm-4.7 / glm-4.x coding claude code 兼容接入 vs code cli 按每 5 小时滚动窗口提供高频编码额度（支持接入主流 cli 工具） 国内直连、追求极致性价比的个人与团队开发者" data-usd="2.76" data-score="88.90" data-sentiment="8.30" data-cn="true" data-blackbox="true"><td><div class="plan-title"><strong>智谱 AI</strong> · GLM Coding Plan Lite <a class="cite-link" href="#source-6" title="查看来源 [6]">[6]</a></div><div class="subtext">面向国内开发者的极致性价比直连编码套餐</div><div class="chip-row"><span class="chip chip-soft">Claude Code 兼容接入</span><span class="chip chip-soft">VS Code</span><span class="chip chip-soft">CLI</span></div></td><td class="num-col"><div class="price-main">$2.76<span>/月</span></div><div class="price-cny">≈ ¥20/月</div><div class="subtext">年付折合 ¥16.00/月</div><div class="subtext">重度预估 ~$2.8/月</div></td><td><div class="chip-row"><span class="chip">GLM-4.7 / GLM-4.x Coding</span></div><div class="subtext">上下文：128K</div></td><td><div class="quota-top"><span class="badge badge-warn">黑盒/动态口径</span> <span class="quota-type">window</span></div><div class="quota-desc">按每 5 小时滚动窗口提供高频编码额度（支持接入主流 CLI 工具）</div><div class="subtext">超额规则：超出窗口上限后限流或等待窗口重置</div><div class="subtext est-note">估算说明：官方以 5 小时窗口请求口径描述，未公开精确 Token 上限</div></td><td><div class="score-wrap"><span class="score-num" style="color:#10b981">89</span><div class="score-bar"><div style="width:88.9%;background:#10b981"></div></div></div><div class="subtext">N/A（黑盒时间窗口制，未公开精确 Token 上限）</div></td><td><span class="badge badge-ok">支持直连</span><div class="subtext">中国大陆直连低延迟，支持微信/支付宝</div></td><td class="num-col"><div class="sentiment-pill">8.3 / 10</div><div class="subtext">国内直连、追求极致性价比的个人与团队开发者</div></td></tr><tr id="plan-lingma-pro" class="plan-row" data-search="阿里云 通义灵码 专业版 企业级合规与阿里云生态深度集成 qwen3-coder qwen-max vs code jetbrains visual studio 代码补全不限量 + 高级对话/agent 额度按套餐权益动态提供 国内企业研发团队与 jetbrains 重度用户" data-usd="8.14" data-score="86.90" data-sentiment="7.70" data-cn="true" data-blackbox="true"><td><div class="plan-title"><strong>阿里云</strong> · 通义灵码 专业版 <a class="cite-link" href="#source-7" title="查看来源 [7]">[7]</a></div><div class="subtext">企业级合规与阿里云生态深度集成</div><div class="chip-row"><span class="chip chip-soft">VS Code</span><span class="chip chip-soft">JetBrains</span><span class="chip chip-soft">Visual Studio</span></div></td><td class="num-col"><div class="price-main">$8.14<span>/月</span></div><div class="price-cny">≈ ¥59/月</div><div class="subtext">年付折合 ¥49.00/月</div><div class="subtext">重度预估 ~$8.1/月</div></td><td><div class="chip-row"><span class="chip">Qwen3-Coder</span><span class="chip">Qwen-Max</span></div><div class="subtext">上下文：128K</div></td><td><div class="quota-top"><span class="badge badge-warn">黑盒/动态口径</span> <span class="quota-type">hybrid</span></div><div class="quota-desc">代码补全不限量 + 高级对话/Agent 额度按套餐权益动态提供</div><div class="subtext">超额规则：超出高级额度后降级至基础模型</div><div class="subtext est-note">估算说明：官方未公布精确月度 Token 上限</div></td><td><div class="score-wrap"><span class="score-num" style="color:#10b981">87</span><div class="score-bar"><div style="width:86.9%;background:#10b981"></div></div></div><div class="subtext">N/A（官方未公开精确额度）</div></td><td><span class="badge badge-ok">支持直连</span><div class="subtext">中国大陆直连，支持对公发票与企业合规</div></td><td class="num-col"><div class="sentiment-pill">7.7 / 10</div><div class="subtext">国内企业研发团队与 JetBrains 重度用户</div></td></tr>
+        </tbody>
+      </table>
+      <div id="emptyState" class="empty-state">没有符合当前筛选条件的方案，请放宽预算或筛选条件。</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>开发者社区真实口碑（Reddit / HN / V2EX / Linux.do）</h2>
+      <span class="section-sub">点击展开或折叠各产品的好评与高频槽点</span>
+    </div>
+    <div class="community-list">
+      <details class="community-card" open data-plan-id="copilot-pro"><summary><div class="comm-head"><span class="comm-title">GitHub · Copilot Pro</span><span class="comm-meta">社区口碑 7.9/10 · 适合：预算敏感、多 IDE 切换的全职开发者</span></div></summary><div class="comm-body"><p class="comm-summary">开发者普遍认为其价格低、IDE 兼容性最佳且很少无预警封号，但重度 Agent 模式消耗 Premium Requests 较快。 <a class="cite-link" href="#source-1" title="查看来源 [1]">[1]</a><a class="cite-link" href="#source-5" title="查看来源 [5]">[5]</a></p><div class="pros-cons"><div class="pros-box"><h4>核心好评</h4><ul><li>月费  门槛低，学生可免费</li><li>透明的 300 次高级请求与按量超额规则</li><li>VS Code 与 JetBrains 原生体验稳定</li></ul></div><div class="cons-box"><h4>高频吐槽 / 避坑点</h4><ul><li>重度 Agent 任务容易快速耗尽 300 次额度</li><li>部分旗舰模型倍率消耗高于 1x</li></ul></div></div></div></details><details class="community-card" open data-plan-id="cursor-pro"><summary><div class="comm-head"><span class="comm-title">Cursor · Pro</span><span class="comm-meta">社区口碑 8.1/10 · 适合：愿意迁移到独立 IDE、追求极致编码流畅度的开发者</span></div></summary><div class="comm-body"><p class="comm-summary">Tab 预测补全和 Composer 多文件编辑体验在社区几乎一致好评，但计费从次数转向额度池后重度用户成本上涨明显。 <a class="cite-link" href="#source-2" title="查看来源 [2]">[2]</a><a class="cite-link" href="#source-5" title="查看来源 [5]">[5]</a></p><div class="pros-cons"><div class="pros-box"><h4>核心好评</h4><ul><li>Tab 补全与行内 Diff 体验业界第一梯队</li><li>支持多厂商前沿模型自由切换</li></ul></div><div class="cons-box"><h4>高频吐槽 / 避坑点</h4><ul><li>重度 Agent 模式容易在月中用完  池</li><li>大仓库索引偶尔占用较高内存</li></ul></div></div></div></details><details class="community-card" open data-plan-id="claude-pro"><summary><div class="comm-head"><span class="comm-title">Anthropic · Claude Pro (含 Claude Code)</span><span class="comm-meta">社区口碑 8.5/10 · 适合：重度终端/CLI 开发者与大型项目重构场景</span></div></summary><div class="comm-body"><p class="comm-summary">Hacker News 与 Reddit 对 Claude Code 的跨文件调试和代码品味高度评价，主要痛点在于 Pro 档位 5 小时窗口对重度用户偏紧。 <a class="cite-link" href="#source-3" title="查看来源 [3]">[3]</a><a class="cite-link" href="#source-5" title="查看来源 [5]">[5]</a></p><div class="pros-cons"><div class="pros-box"><h4>核心好评</h4><ul><li>复杂架构重构与长链路排错成功率极高</li><li>终端原生 CLI 工作流极度契合资深工程师</li></ul></div><div class="cons-box"><h4>高频吐槽 / 避坑点</h4><ul><li>5 小时黑盒窗口在重度开发时容易撞限</li><li>国内网络与风控门槛较高</li></ul></div></div></div></details><details class="community-card" data-plan-id="windsurf-pro"><summary><div class="comm-head"><span class="comm-title">Windsurf · Pro</span><span class="comm-meta">社区口碑 7.6/10 · 适合：想体验 AI 原生 IDE 但预算控制在  以内的开发者</span></div></summary><div class="comm-body"><p class="comm-summary">定价介于 Copilot 与 Cursor 之间，Cascade 流程友好，部分开发者反馈高倍率模型消耗 Credit 偏快。 <a class="cite-link" href="#source-4" title="查看来源 [4]">[4]</a><a class="cite-link" href="#source-5" title="查看来源 [5]">[5]</a></p><div class="pros-cons"><div class="pros-box"><h4>核心好评</h4><ul><li>/月定价具备差异化优势</li><li>Cascade 上下文自动感知体验不错</li></ul></div><div class="cons-box"><h4>高频吐槽 / 避坑点</h4><ul><li>不同模型 Credit 倍率差异较大</li><li>生态插件体量略小于 Cursor</li></ul></div></div></div></details><details class="community-card" data-plan-id="glm-lite"><summary><div class="comm-head"><span class="comm-title">智谱 AI · GLM Coding Plan Lite</span><span class="comm-meta">社区口碑 8.3/10 · 适合：国内直连、追求极致性价比的个人与团队开发者</span></div></summary><div class="comm-body"><p class="comm-summary">V2EX 与 Linux.do 社区普遍认可其 ¥20/月的超高性价比与国内直连体验，适合作为主力日常工具或海外订阅的省钱搭档。 <a class="cite-link" href="#source-6" title="查看来源 [6]">[6]</a></p><div class="pros-cons"><div class="pros-box"><h4>核心好评</h4><ul><li>¥20/月极致价格，无海外支付与封号烦恼</li><li>支持直接接入 Claude Code / OpenAI 兼容客户端</li></ul></div><div class="cons-box"><h4>高频吐槽 / 避坑点</h4><ul><li>超复杂疑难 Bug 推理偶有弱于顶级海外旗舰模型</li><li>高峰期偶发响应延迟波动</li></ul></div></div></div></details><details class="community-card" data-plan-id="lingma-pro"><summary><div class="comm-head"><span class="comm-title">阿里云 · 通义灵码 专业版</span><span class="comm-meta">社区口碑 7.7/10 · 适合：国内企业研发团队与 JetBrains 重度用户</span></div></summary><div class="comm-body"><p class="comm-summary">中文注释理解与 Java/企业后端代码补全稳定，适合有数据合规与发票报销需求的国内企业团队。 <a class="cite-link" href="#source-7" title="查看来源 [7]">[7]</a></p><div class="pros-cons"><div class="pros-box"><h4>核心好评</h4><ul><li>中文语境与企业级 Java/Spring 生态表现稳健</li><li>国内直连稳定，支持企业采购与合规审计</li></ul></div><div class="cons-box"><h4>高频吐槽 / 避坑点</h4><ul><li>跨仓库自主 Agent 能力略逊于海外头部独立 IDE</li></ul></div></div></div></details>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>参考来源（可点击核验）</h2>
+      <span class="section-sub">所有价格、配额与社区观点均对应下方编号</span>
+    </div>
+    <div class="sources-card">
+      <ol class="source-list"><li id="source-1" class="source-item"><span class="source-id">[1]</span><span class="badge badge-muted">官方文档</span> <a href="https://github.com/features/copilot/plans" target="_blank" rel="noopener noreferrer">GitHub Copilot Plans &amp; Pricing</a><span class="source-url">https://github.com/features/copilot/plans</span></li><li id="source-2" class="source-item"><span class="source-id">[2]</span><span class="badge badge-muted">官方文档</span> <a href="https://cursor.com/pricing" target="_blank" rel="noopener noreferrer">Cursor Pricing</a><span class="source-url">https://cursor.com/pricing</span></li><li id="source-3" class="source-item"><span class="source-id">[3]</span><span class="badge badge-muted">官方文档</span> <a href="https://www.anthropic.com/pricing" target="_blank" rel="noopener noreferrer">Anthropic Claude Pricing</a><span class="source-url">https://www.anthropic.com/pricing</span></li><li id="source-4" class="source-item"><span class="source-id">[4]</span><span class="badge badge-muted">官方文档</span> <a href="https://windsurf.com/pricing" target="_blank" rel="noopener noreferrer">Windsurf Pricing</a><span class="source-url">https://windsurf.com/pricing</span></li><li id="source-5" class="source-item"><span class="source-id">[5]</span><span class="badge badge-muted">社区讨论</span> <a href="https://news.ycombinator.com/" target="_blank" rel="noopener noreferrer">Hacker News &amp; Reddit Developer Discussions on AI Coding Plans</a><span class="source-url">https://news.ycombinator.com/</span></li><li id="source-6" class="source-item"><span class="source-id">[6]</span><span class="badge badge-muted">官方文档</span> <a href="https://open.bigmodel.cn/" target="_blank" rel="noopener noreferrer">智谱 AI 开放平台 GLM Coding Plan</a><span class="source-url">https://open.bigmodel.cn/</span></li><li id="source-7" class="source-item"><span class="source-id">[7]</span><span class="badge badge-muted">官方文档</span> <a href="https://tongyi.aliyun.com/lingma" target="_blank" rel="noopener noreferrer">阿里云通义灵码官网</a><span class="source-url">https://tongyi.aliyun.com/lingma</span></li></ol>
+    </div>
+  </section>
+
+  <footer>Generated by Finding Agent (DeepAgents Multi-Agent Research System)</footer>
+</div>
+
+<script id="comparison-matrix-data" type="application/json">{"title": "2026 主流 AI Coding Plan 性价比与社区口碑对比报告（示例）", "subtitle": "DeepAgents 多 Agent 调研系统预生成示例 · 确定性价格测算 · 交互式对比矩阵", "generated_at": "2026-12-08", "fx_rate_usd_to_cny": 7.25, "executive_summary": "在 2026 年主流 AI Coding Plan 中，GitHub Copilot Pro (/月) 依然是透明配额与跨 IDE 兼容的入门性价比基准；Cursor Pro (/月) 与 Claude Pro (/月) 在复杂多文件 Agent 重构上口碑领先，但前者重度使用易触发超额池，后者采用 5 小时黑盒滚动窗口；对于需要国内直连与人民币支付的开发者，智谱 GLM Coding Plan 与通义灵码提供了极低门槛的本土替代方案。", "methodology_note": "本示例报告用于展示 Finding Agent 确定性计算与 HTML 模板渲染能力；实际最新官方价格与社区原帖请通过 CLI 或 Web UI 触发实时 Tavily 联网调研获取。", "recommendations": [{"scenario": "最佳性价比", "badge": "入门首选", "plan_id": "copilot-pro", "plan_label": "GitHub Copilot Pro (/月)", "reason": "月费仅 （约 ¥72.5），配额与超额单价（zsh.04/request）完全公开透明，且原生覆盖 VS Code / JetBrains / CLI。"}, {"scenario": "重度 Agent 开发首选", "badge": "复杂重构", "plan_id": "claude-pro", "plan_label": "Claude Pro / Claude Code (/月起)", "reason": "在 Reddit 与 Hacker News 中对多文件架构级推理与终端 Agent 稳定性评价最高；重度用户可按需升级 Max 档位。"}, {"scenario": "国内直连首选", "badge": "本土无痛", "plan_id": "glm-lite", "plan_label": "智谱 GLM Coding Plan Lite (¥20/月)", "reason": "支持中国大陆直连与微信/支付宝结算，折合仅 .76/月，在 V2EX / Linux.do 社区口碑突出。"}], "plans": [{"id": "copilot-pro", "vendor": "GitHub", "plan_name": "Copilot Pro", "tagline": "透明配额、跨 IDE 生态最稳健的通用助手", "models_included": ["Claude Sonnet", "GPT-4.1", "Gemini Pro"], "ide_integration": ["VS Code", "JetBrains", "Neovim", "GitHub CLI"], "context_window": "128K", "cn_direct_access": false, "cn_access_note": "需 GitHub 账号与国际支付方式", "quota": {"quota_type": "request", "official_description": "基础补全不限量 + 每月 300 次 Premium Requests", "is_black_box": false, "included_amount": 300.0, "included_unit": "premium requests/month", "overage_policy": "超额按 zsh.04 / Premium Request 按量付费", "estimation_note": null}, "cost": {"monthly_price_original": 10.0, "currency": "USD", "annual_monthly_price_original": 8.33, "monthly_usd": 10.0, "monthly_cny": 72.5, "unit_cost_label": "$3.33 / 100 requests（含 300 次）", "value_score": 90.3, "estimated_heavy_monthly_usd": 16.0}, "community": {"sentiment_score": 7.9, "summary": "开发者普遍认为其价格低、IDE 兼容性最佳且很少无预警封号，但重度 Agent 模式消耗 Premium Requests 较快。", "pros": ["月费  门槛低，学生可免费", "透明的 300 次高级请求与按量超额规则", "VS Code 与 JetBrains 原生体验稳定"], "cons": ["重度 Agent 任务容易快速耗尽 300 次额度", "部分旗舰模型倍率消耗高于 1x"], "best_for": "预算敏感、多 IDE 切换的全职开发者", "citation_ids": [1, 5]}, "citation_ids": [1]}, {"id": "cursor-pro", "vendor": "Cursor", "plan_name": "Pro", "tagline": "AI 原生 IDE 与 Tab 预测补全标杆", "models_included": ["Claude Sonnet", "GPT-4.1", "Gemini Pro", "Auto"], "ide_integration": ["Cursor IDE"], "context_window": "200K", "cn_direct_access": false, "cn_access_note": "需海外网络与国际信用卡", "quota": {"quota_type": "credit", "official_description": "包含 /月 API 等值使用额度池 + Tab 补全", "is_black_box": false, "included_amount": 20.0, "included_unit": "USD credits", "overage_policy": "开启 Usage-based pricing 按量计费，或切换 Auto 模式", "estimation_note": "高阶思考模型（Max Mode）消耗额度较快"}, "cost": {"monthly_price_original": 20.0, "currency": "USD", "annual_monthly_price_original": 16.0, "monthly_usd": 20.0, "monthly_cny": 145.0, "unit_cost_label": "含 20 USD credits（1.00x 账面额度）", "value_score": 85.2, "estimated_heavy_monthly_usd": 35.0}, "community": {"sentiment_score": 8.1, "summary": "Tab 预测补全和 Composer 多文件编辑体验在社区几乎一致好评，但计费从次数转向额度池后重度用户成本上涨明显。", "pros": ["Tab 补全与行内 Diff 体验业界第一梯队", "支持多厂商前沿模型自由切换"], "cons": ["重度 Agent 模式容易在月中用完  池", "大仓库索引偶尔占用较高内存"], "best_for": "愿意迁移到独立 IDE、追求极致编码流畅度的开发者", "citation_ids": [2, 5]}, "citation_ids": [2]}, {"id": "claude-pro", "vendor": "Anthropic", "plan_name": "Claude Pro (含 Claude Code)", "tagline": "终端 Agentic Coding 与复杂重构口碑之王", "models_included": ["Claude Sonnet", "Claude Opus (限额)"], "ide_integration": ["Claude Code CLI", "VS Code 插件", "JetBrains 插件"], "context_window": "200K", "cn_direct_access": false, "cn_access_note": "对网络风控较严，需合规海外网络与支付", "quota": {"quota_type": "window", "official_description": "按每 5 小时滚动时间窗口动态分配额度，官方未公布精确 Token 上限", "is_black_box": true, "included_amount": null, "included_unit": null, "overage_policy": "触发窗口上限后需等待重置，或升级 Max 5x/20x", "estimation_note": "黑盒时间窗口制：受上下文长度与高峰负载影响，严禁折算虚假 Token 单价"}, "cost": {"monthly_price_original": 20.0, "currency": "USD", "annual_monthly_price_original": 17.0, "monthly_usd": 20.0, "monthly_cny": 145.0, "unit_cost_label": "N/A（黑盒时间窗口制，未公开精确 Token 上限）", "value_score": 79.8, "estimated_heavy_monthly_usd": 20.0}, "community": {"sentiment_score": 8.5, "summary": "Hacker News 与 Reddit 对 Claude Code 的跨文件调试和代码品味高度评价，主要痛点在于 Pro 档位 5 小时窗口对重度用户偏紧。", "pros": ["复杂架构重构与长链路排错成功率极高", "终端原生 CLI 工作流极度契合资深工程师"], "cons": ["5 小时黑盒窗口在重度开发时容易撞限", "国内网络与风控门槛较高"], "best_for": "重度终端/CLI 开发者与大型项目重构场景", "citation_ids": [3, 5]}, "citation_ids": [3]}, {"id": "windsurf-pro", "vendor": "Windsurf", "plan_name": "Pro", "tagline": "/月高性价比 AI 原生 IDE", "models_included": ["Claude Sonnet", "GPT-4.1", "SWE-1"], "ide_integration": ["Windsurf IDE", "JetBrains 插件"], "context_window": "200K", "cn_direct_access": false, "cn_access_note": "需海外网络与国际卡", "quota": {"quota_type": "credit", "official_description": "每月 500 Prompt Credits", "is_black_box": false, "included_amount": 500.0, "included_unit": "prompt credits/month", "overage_policy": "可额外购买  / 250 Credits 流量包", "estimation_note": null}, "cost": {"monthly_price_original": 15.0, "currency": "USD", "annual_monthly_price_original": null, "monthly_usd": 15.0, "monthly_cny": 108.75, "unit_cost_label": "含 500 prompt credits/month（33.33x 账面额度）", "value_score": 87.2, "estimated_heavy_monthly_usd": 25.0}, "community": {"sentiment_score": 7.6, "summary": "定价介于 Copilot 与 Cursor 之间，Cascade 流程友好，部分开发者反馈高倍率模型消耗 Credit 偏快。", "pros": ["/月定价具备差异化优势", "Cascade 上下文自动感知体验不错"], "cons": ["不同模型 Credit 倍率差异较大", "生态插件体量略小于 Cursor"], "best_for": "想体验 AI 原生 IDE 但预算控制在  以内的开发者", "citation_ids": [4, 5]}, "citation_ids": [4]}, {"id": "glm-lite", "vendor": "智谱 AI", "plan_name": "GLM Coding Plan Lite", "tagline": "面向国内开发者的极致性价比直连编码套餐", "models_included": ["GLM-4.7 / GLM-4.x Coding"], "ide_integration": ["Claude Code 兼容接入", "VS Code", "CLI"], "context_window": "128K", "cn_direct_access": true, "cn_access_note": "中国大陆直连低延迟，支持微信/支付宝", "quota": {"quota_type": "window", "official_description": "按每 5 小时滚动窗口提供高频编码额度（支持接入主流 CLI 工具）", "is_black_box": true, "included_amount": null, "included_unit": null, "overage_policy": "超出窗口上限后限流或等待窗口重置", "estimation_note": "官方以 5 小时窗口请求口径描述，未公开精确 Token 上限"}, "cost": {"monthly_price_original": 20.0, "currency": "CNY", "annual_monthly_price_original": 16.0, "monthly_usd": 2.76, "monthly_cny": 20.0, "unit_cost_label": "N/A（黑盒时间窗口制，未公开精确 Token 上限）", "value_score": 88.9, "estimated_heavy_monthly_usd": 2.76}, "community": {"sentiment_score": 8.3, "summary": "V2EX 与 Linux.do 社区普遍认可其 ¥20/月的超高性价比与国内直连体验，适合作为主力日常工具或海外订阅的省钱搭档。", "pros": ["¥20/月极致价格，无海外支付与封号烦恼", "支持直接接入 Claude Code / OpenAI 兼容客户端"], "cons": ["超复杂疑难 Bug 推理偶有弱于顶级海外旗舰模型", "高峰期偶发响应延迟波动"], "best_for": "国内直连、追求极致性价比的个人与团队开发者", "citation_ids": [6]}, "citation_ids": [6]}, {"id": "lingma-pro", "vendor": "阿里云", "plan_name": "通义灵码 专业版", "tagline": "企业级合规与阿里云生态深度集成", "models_included": ["Qwen3-Coder", "Qwen-Max"], "ide_integration": ["VS Code", "JetBrains", "Visual Studio"], "context_window": "128K", "cn_direct_access": true, "cn_access_note": "中国大陆直连，支持对公发票与企业合规", "quota": {"quota_type": "hybrid", "official_description": "代码补全不限量 + 高级对话/Agent 额度按套餐权益动态提供", "is_black_box": true, "included_amount": null, "included_unit": null, "overage_policy": "超出高级额度后降级至基础模型", "estimation_note": "官方未公布精确月度 Token 上限"}, "cost": {"monthly_price_original": 59.0, "currency": "CNY", "annual_monthly_price_original": 49.0, "monthly_usd": 8.14, "monthly_cny": 59.0, "unit_cost_label": "N/A（官方未公开精确额度）", "value_score": 86.9, "estimated_heavy_monthly_usd": 8.14}, "community": {"sentiment_score": 7.7, "summary": "中文注释理解与 Java/企业后端代码补全稳定，适合有数据合规与发票报销需求的国内企业团队。", "pros": ["中文语境与企业级 Java/Spring 生态表现稳健", "国内直连稳定，支持企业采购与合规审计"], "cons": ["跨仓库自主 Agent 能力略逊于海外头部独立 IDE"], "best_for": "国内企业研发团队与 JetBrains 重度用户", "citation_ids": [7]}, "citation_ids": [7]}], "sources": [{"id": 1, "title": "GitHub Copilot Plans & Pricing", "url": "https://github.com/features/copilot/plans", "category": "official"}, {"id": 2, "title": "Cursor Pricing", "url": "https://cursor.com/pricing", "category": "official"}, {"id": 3, "title": "Anthropic Claude Pricing", "url": "https://www.anthropic.com/pricing", "category": "official"}, {"id": 4, "title": "Windsurf Pricing", "url": "https://windsurf.com/pricing", "category": "official"}, {"id": 5, "title": "Hacker News & Reddit Developer Discussions on AI Coding Plans", "url": "https://news.ycombinator.com/", "category": "community"}, {"id": 6, "title": "智谱 AI 开放平台 GLM Coding Plan", "url": "https://open.bigmodel.cn/", "category": "official"}, {"id": 7, "title": "阿里云通义灵码官网", "url": "https://tongyi.aliyun.com/lingma", "category": "official"}]}</script>
+<script>
+(function() {
+  const root = document.documentElement;
+  const savedTheme = localStorage.getItem("finding_agent_theme");
+  if (savedTheme === "dark" || (!savedTheme && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+    root.setAttribute("data-theme", "dark");
+  }
+  document.getElementById("themeToggle").addEventListener("click", () => {
+    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    localStorage.setItem("finding_agent_theme", next);
+  });
+
+  const tbody = document.getElementById("planTableBody");
+  const rows = Array.from(tbody.querySelectorAll("tr.plan-row"));
+  const searchInput = document.getElementById("searchInput");
+  const budgetRange = document.getElementById("budgetRange");
+  const budgetLabel = document.getElementById("budgetLabel");
+  const cnOnly = document.getElementById("cnOnly");
+  const quotaFilter = document.getElementById("quotaFilter");
+  const sortSelect = document.getElementById("sortSelect");
+  const visibleCount = document.getElementById("visibleCount");
+  const emptyState = document.getElementById("emptyState");
+
+  function applyFiltersAndSort() {
+    const q = searchInput.value.trim().toLowerCase();
+    const maxUsd = parseFloat(budgetRange.value);
+    budgetLabel.textContent = "$" + maxUsd;
+    const onlyCn = cnOnly.checked;
+    const qFilter = quotaFilter.value;
+    const sortBy = sortSelect.value;
+
+    const sorted = rows.slice().sort((a, b) => {
+      const pa = parseFloat(a.dataset.usd), pb = parseFloat(b.dataset.usd);
+      const sa = parseFloat(a.dataset.score), sb = parseFloat(b.dataset.score);
+      const ca = parseFloat(a.dataset.sentiment), cb = parseFloat(b.dataset.sentiment);
+      if (sortBy === "price_asc") return pa - pb;
+      if (sortBy === "price_desc") return pb - pa;
+      if (sortBy === "sentiment_desc") return cb - ca;
+      return sb - sa;
+    });
+
+    let shown = 0;
+    for (const row of sorted) {
+      const matchSearch = !q || row.dataset.search.includes(q);
+      const matchBudget = parseFloat(row.dataset.usd) <= maxUsd;
+      const matchCn = !onlyCn || row.dataset.cn === "true";
+      const isBlackbox = row.dataset.blackbox === "true";
+      const matchQuota =
+        qFilter === "all" ||
+        (qFilter === "transparent" && !isBlackbox) ||
+        (qFilter === "blackbox" && isBlackbox);
+      const visible = matchSearch && matchBudget && matchCn && matchQuota;
+      row.style.display = visible ? "" : "none";
+      if (visible) shown++;
+      tbody.appendChild(row);
+    }
+    visibleCount.textContent = "当前展示 " + shown + " / " + rows.length + " 个方案";
+    emptyState.style.display = shown === 0 ? "block" : "none";
+  }
+
+  [searchInput, budgetRange, cnOnly, quotaFilter, sortSelect].forEach((el) => {
+    el.addEventListener("input", applyFiltersAndSort);
+    el.addEventListener("change", applyFiltersAndSort);
+  });
+  applyFiltersAndSort();
+})();
+</script>
+</body>
+</html>
